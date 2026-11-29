@@ -97,6 +97,18 @@ function Process_GET($arrayRoles, $company_id)
 
             array_push($selectStmts, $stmt);
 
+        case in_array('DETAIL', $arrayRoles):
+        case in_array('DETAILER', $arrayRoles):
+
+            $stmt = <<<strSQL
+                      SELECT 'DETAIL' AS tech, r.shop_id
+                      FROM repairs r INNER JOIN shops s
+                          ON r.shop_id = s.id
+                      WHERE s.company_id = $company_id
+                strSQL;
+
+            array_push($selectStmts, $stmt);
+
         default:
             break;
 

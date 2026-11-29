@@ -7,8 +7,8 @@
             <td id='colTechs' colspan="2">
                 <b style='color : red'>Order for:</b>
                 <select ng-model='technician' class="form-select">
-                    <option ng-repeat='eachTech in techList| filter: { locID: locationID } | orderBy:"firstName"' value='{{eachTech.firstName}},{{eachTech.locID}}'>
-                        {{ eachTech.firstName }}
+                    <option ng-repeat='eachTech in techList| filter: { shop_id: locationID } | orderBy:"tech"' value='{{eachTech.tech}},{{eachTech.shop_id}}'>
+                        {{ eachTech.tech }}
                     </option>
                 </select>
             </td>
@@ -88,7 +88,7 @@
         </table>
     </td>
     <td width='40%' align='left' valign='top'>
-        <br/><br/><br/><br/><br/><br/><br/><br/>
+        <br/>
         <table id='tblOrderList' ng-show='technician.length > 0' width='90%' align='left'>
         <thead>
         <tr>
@@ -139,8 +139,8 @@
         </tr>
         <tr>
             <td colspan="6" align='center'>
-                <br/><br/>
-                <input type='submit' value='Submit Request' ng-click='SubmitOrder();' class="btn btn-success" ng-show='ordersList.length > 0'/>
+                <br/>
+                <input type='submit' value='Submit Order' ng-click='SubmitOrder();' class="btn btn-success" ng-show='ordersList.length > 0'/>
             </td>
         </tr>
         </table>

@@ -30,7 +30,7 @@ var OrderMaterialsCtlr = function($scope, $http, utility){
 
     function Get_Technician_List(){
 
-        $http.get('./php/Employees.php?roles[]=BODY&roles[]=PAINT&roles[]=DETAIL&roles[]=MECHANICAL')
+        $http.get('./php/Get_Shop_Repairs_Technicians.php?companyID=' + $scope.companyID + '&roles[]=BODY&roles[]=PAINT&roles[]=DETAIL&roles[]=MECHANICAL')
               .then(
                     function(response){
                         if (response.data){
