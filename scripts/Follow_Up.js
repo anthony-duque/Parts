@@ -7,7 +7,7 @@ var followUpCtlr = function($scope, $http, utility){
 
     function GetCars(){
 
-        $http.get('./php/Follow_Up.php')  // get all locations by default
+        $http.get('./php/Follow_Up.php?companyID=' + $scope.companyID)  // get all locations by default
               .then(
                     function(response){
                         if (response.data){

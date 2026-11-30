@@ -14,10 +14,11 @@ class Part{
     public $eta_date;
 
     function __construct($rec){
-        $this->number       = $rec["part_number"];
-        $this->description  = $rec["part_description"];
-        $this->type         = $rec["part_type"];
-        $this->part_status  = $rec["part_status"];
+
+        $this->number       = $rec["number"];
+        $this->description  = $rec["description"];
+        $this->type         = $rec["type"];
+        $this->part_status  = $rec["status"];
         $this->quantity     = $rec["ro_qty"];
         $this->line_num     = $rec["line"];
         $this->order_date   = GetDisplayDate($rec["order_date"]);
@@ -29,6 +30,7 @@ class Part{
 
 class Car{
 
+    public $repair_id;
     public $roNum;
     public $vehicle;
     public $vehicle_in;
@@ -40,14 +42,16 @@ class Car{
     public $vin;
 
     function __construct($rec){
+
+        $this->repair_id    = $rec["repair_id"];
         $this->roNum        = $rec["ro_num"];
         $this->vehicle      = $rec["vehicle"];
         $this->vehicle_in   = $rec["vehicle_in"];
         $this->current_phase = $rec["current_phase"];
         $this->owner        = $rec["owner"];
         $this->estimator    = $rec["estimator"];
-        $this->locID        = $rec["loc_id"];
-        $this->vin          = $rec["VIN"];
+        $this->locID        = $rec["shop_id"];
+        $this->vin          = $rec["vin"];
     }   // __construct()
 
 }   // Car{}
@@ -59,45 +63,49 @@ class Vendor{
     public $cars = [];
     public $locID;
     public $locName;
-    public $phoneNum;
-    public $email;
+    public $phoneNum = '';
+    public $email = '';
 
     function __construct($rec){
         $this->name     = $rec["vendor_name"];
-        $this->locID    = $rec["loc_id"];
-        $this->locName  = $rec["location"];
-        $this->phoneNum = $rec["phone_number"];
-        $this->email    = $rec["email"];
+        $this->locID    = $rec["shop_id"];
+        $this->locName  = $rec["name"];
+//        $this->phoneNum = $rec["phone_number"];
+//        $this->email    = $rec["email"];
     }   // __construct()
 
 }   // Vendor{}
 
 
+/////////////////////////////////////////////////////
+
 require('db_open.php');
+
+    $companyID = $_GET["companyID"];
 
     $sql = <<<strSQL
 
-            SELECT pse.vendor_name, r.loc_id, li.location, r.estimator,
+        SELECT p.repair_id, p.vendor_name, r.shop_id, s.name, r.estimator,
                 r.ro_num, r.vehicle, r.owner, r.vehicle_in, r.current_phase,
-            	pse.part_number, pse.part_description, pse.part_type,
-                pse.ro_qty,	pse.ordered_qty, pse.order_date, pse.part_status,
-                v.phone_number, v.email, siv.VIN, pse.expected_delivery, pse.line
-            FROM repairs r INNER JOIN parts_status pse
-               		ON r.ro_num = pse.ro_num AND r.loc_id = pse.loc_id
-                LEFT JOIN scheduled_in_vin siv
-                    ON r.ro_num = siv.ro_num AND r.loc_id = siv.loc_id
-               INNER JOIN locations li
-               		ON r.loc_id = li.id
-               LEFT JOIN vendors v
-               		ON pse.vendor_name = v.name AND r.loc_id = v.location_id
+                p.number, p.description, p.type,
+                p.ro_qty, p.ordered_qty, p.order_date, p.status,
+                r.vin, p.expected_delivery, p.line
+
+        FROM repairs r INNER JOIN parts p
+                    ON r.id = p.repair_id
+            INNER JOIN shops s
+                    ON r.shop_id = s.id
+
             WHERE
+                s.company_id = $companyID AND
                 TRIM(r.estimator) > '' AND
-                pse.line > 0 AND 
-                LENGTH(pse.part_number) > 0 AND
-                TRIM(pse.vendor_name) NOT LIKE '*%IN%HOUSE%' AND
-                pse.part_type NOT IN ('Sublet', 'FIX ME', 'Stock', 'Glass', 'Re-Manufactured') AND
-                pse.part_status IN ('NOT_ORDERED', 'ORDERED')
-            ORDER BY pse.vendor_name,r.loc_id, r.estimator, r.ro_num;
+                p.line > 0 AND 
+                LENGTH(p.number) > 0 AND
+                TRIM(p.vendor_name) NOT LIKE '*%IN%HOUSE%' AND
+                p.type NOT IN ('Sublet', 'FIX ME', 'Stock', 'Glass', 'Re-Manufactured') AND
+                p.status IN ('NOT_ORDERED', 'ORDERED')
+                
+            ORDER BY p.vendor_name, r.shop_id, r.estimator, r.ro_num;
 
         strSQL;
 
@@ -108,7 +116,7 @@ require('db_open.php');
         $carList    = [];
         $vendor     = null;
         $vendorName = "VENDOR";
-        $roNum      = 0;
+        $repairID   = 0;
         $partNumber = "";
         $car        = null;
         $part       = null;
@@ -118,13 +126,13 @@ require('db_open.php');
         while($r = mysqli_fetch_assoc($s)){
 
                 // for the same vendor last read
-            if (($vendorName == $r["vendor_name"]) && ($locID == $r["loc_id"])){
+            if (($vendorName == $r["vendor_name"]) && ($locID == $r["shop_id"])){
 
-                if ($roNum != $r["ro_num"]){
+                if ($repairID != $r["repair_id"]){
 
                     array_push($vendor->cars, $car);    // push the car from previous RO
 
-                    $roNum      = $r["ro_num"];  // the new RO
+                    $repairID   = $r["repair_id"];  // the new RO
                     $car        = new Car($r);  // a new entry in the cars
 
                 }// if ($roNum...)
@@ -143,11 +151,11 @@ require('db_open.php');
                 }
 
                 $vendorName = $r["vendor_name"];
-                $locID      = $r["loc_id"];
+                $locID      = $r["shop_id"];
 
                 $vendor     = new Vendor($r);   // create a new vendor
                                                 // when it's different from the last one
-                $roNum      = $r["ro_num"];
+                $repairID   = $r["repair_id"];
                 $car        = new Car($r);      // create a new car
 
             }   // if (($vendorName...))-else
