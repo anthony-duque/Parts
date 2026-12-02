@@ -1,82 +1,113 @@
 <?php
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+    ini_set('display_errors', 1);
+    ini_set('display_startup_errors', 1);
+    error_reporting(E_ALL);
 
-$method = $_SERVER['REQUEST_METHOD'];
+    require('./admin/Upload_Employees.php');
 
-switch($method){
+    const EXTRACTS_FOLDER   = "../extract_files/";
+    const EXTRACT_FILENAME  = "Employees_CompanyID.csv";  // Daily Out destination file name
 
-    case 'POST':
-//        echo 'PUT';
-        break;
+    $method     = $_SERVER['REQUEST_METHOD'];
+    $companyID  = $_GET["companyID"];
 
-    case "PUT":    // Could read from input and query string
-//        echo 'PUT';
-        break;
+    switch($method){
 
-    case "GET":  // get cars on the Paint List
-//        echo 'GET';
-        $roles = $_GET["roles"];
-        $list = Process_GET($roles);
-        echo json_encode($list);
-        break;
+        case 'POST':
 
-    case "DELETE":
-        break;
+            $csvFilePath = EXTRACTS_FOLDER . str_replace("CompanyID", $companyID, EXTRACT_FILENAME);
 
-    default:
-        break;
+            Process_POST($companyID, $csvFilePath);
+            break;
 
-} // switch()
+        case "PUT":    // Could read from input and query string
+    //        echo 'PUT';
+            break;
 
+        case "GET":  // get cars on the Paint List
+//            echo 'GET';
+            $roles = $_GET["roles"];
+            $list = Process_GET($roles);
+            echo json_encode($list);
+            break;
 
-class employee{
+        case "DELETE":
+            break;
 
-    public $firstName;
-    public $locID;
+        default:
+            break;
 
-    function __construct($rec){
-        $this->firstName = $rec["first_name"];
-        $this->locID = $rec["loc_id"];
-    }
-}   // employee
+    } // switch()
 
 
-function Process_GET($roleCodes){
+    class employee{
 
-    $deptCodes = implode("','", $roleCodes);
-    $deptCodes = "'" . $deptCodes . "'";
-    $tsql = <<<strSQL
-                SELECT first_name, loc_id
-                FROM employees
-                WHERE dept_code IN ($deptCodes);
-            strSQL;
-//    echo $tsql;
+        public $firstName;
+        public $locID;
 
-    require('db_open.php');
+        function __construct($rec){
+            $this->firstName = $rec["first_name"];
+            $this->locID = $rec["company_id"];
+        }
+    }   // employee
 
-    try{
 
-        $s = mysqli_query($conn, $tsql);
-        $empList = [];
+    function Process_POST($company_id, $extractFile)
+    {
+        
+        $upload_OK = move_uploaded_file($_FILES["EmployeesFile"]["tmp_name"], $extractFile);
 
-        while($r = mysqli_fetch_assoc($s)){
-            array_push($empList, new employee($r));
-        }   // while()
+        if ($upload_OK){
 
-    } catch(Exception $e){
+            try{
 
-        echo "Fetching employee list failed." . $e->getMessage();
+                Process_Employees_Extract($extractFile, $company_id);
 
-    } finally {
+            } catch(Exception $e) {
 
-        $conn = null;
-        return $empList;
+                echo "Employee upload failed. (" . $e->getMessage() .").";
 
-    }   // try-catch{}
+            }   // try-catch{}
 
-}   // Process_GET()
+        }   // if ($upload_OK)
+
+    }   // Process_POST()
+
+
+    function Process_GET($roleCodes){
+
+        $deptCodes = implode("','", $roleCodes);
+        $deptCodes = "'" . $deptCodes . "'";
+        $tsql = <<<strSQL
+                    SELECT first_name, loc_id
+                    FROM employees
+                    WHERE dept_code IN ($deptCodes);
+                strSQL;
+    //    echo $tsql;
+
+        require('db_open.php');
+
+        try{
+
+            $s = mysqli_query($conn, $tsql);
+            $empList = [];
+
+            while($r = mysqli_fetch_assoc($s)){
+                array_push($empList, new employee($r));
+            }   // while()
+
+        } catch(Exception $e){
+
+            echo "Fetching employee list failed." . $e->getMessage();
+
+        } finally {
+
+            $conn = null;
+            return $empList;
+
+        }   // try-catch{}
+
+    }   // Process_GET()
 
 ?>

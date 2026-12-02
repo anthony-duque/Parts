@@ -1,0 +1,32 @@
+<html ng-app='UploadEmployeesApp'>
+
+<head>
+    <title>Upload Employees</title>
+    <script src='../../scripts/angularjs.js'></script>
+    <script src='../../scripts/admin/Upload_Employees.js'></script>
+    <meta charset="utf-8">
+</head>
+
+<body ng-controller='UploadEmployeesCtrlr'>
+    <form method='POST' action="{{ Form_Post_URL(); }}" enctype='multipart/form-data' accept-charset="utf-8">
+        <table align='center' valign='middle'>
+        <tr>
+            <th colspan="2">Upload Employees File</th>
+        </tr>
+        <tr>
+            <td align='right'>
+                Employees Extract File
+            </td>
+            <td>
+                <input type='file' name='EmployeesFile' required></input>
+            </td>
+        </tr>
+        <tr>
+            <td align='center' colspan='2'>
+                <input type='submit' value='Upload Employees' />
+            </td>
+        </tr>
+        </table>
+    </form>
+</body>
+</html>
