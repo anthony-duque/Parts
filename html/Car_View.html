@@ -157,6 +157,11 @@
                         Part Description
                     </b>
                 </td>
+                <td class='bottomBorderOnly' ng-click="SortParts('part_type');" align="left">
+                    <b>
+                        Part Type
+                    </b>
+                </td>
                 <td class='bottomBorderOnly' ng-click="SortParts('part_status');" align="center">
                     <b>
                         Part Status
@@ -223,6 +228,9 @@
                 </td>
                 <td align='left'>
                     {{ eachPart.part_description }}
+                </td>
+                <td align='left'>
+                    {{ eachPart.part_type }}
                 </td>
                 <td align='center'>
                     {{ eachPart.part_status }}

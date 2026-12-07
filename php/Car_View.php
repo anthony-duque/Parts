@@ -54,6 +54,7 @@ require('Utility_Scripts.php');
         public $line_num;
         public $part_number;
         public $part_description;
+        public $part_type;
         public $vendor_name;
         public $ordered_quantity;
         public $order_date;
@@ -64,11 +65,13 @@ require('Utility_Scripts.php');
         public $expected_delivery;
         public $part_status;
 
+
         function __construct($rec){
 
             $this->line_num             = $rec["line"];
             $this->part_number          = $rec["number"];
             $this->part_description     = $rec["description"];
+            $this->part_type            = $rec["type"];
 
             $this->vendor_name          = strtolower($rec["vendor_name"]);
             $this->vendor_name          =  ucwords($this->vendor_name);
@@ -107,13 +110,12 @@ require('Utility_Scripts.php');
                 SELECT line, number, description, order_date,
                         vendor_name, ro_qty, ordered_qty, received_qty,
                         returned_qty, expected_delivery, invoice_date,
-                        status
+                        status, type
                 FROM parts
                 WHERE number NOT IN ('Sublet', 'Remanufactured')
                     AND line > 0
-                    AND (number > '' OR vendor_name > '')
                     AND vendor_name NOT LIKE '**%'
-                    AND type NOT IN ('Sublet')
+                    AND UPPER(type) NOT IN ('SUBLET', 'FIX ME', 'REMANUFACTURED')
                     AND repair_id = $repair_id
                 ORDER BY ordered_qty ASC;
 
