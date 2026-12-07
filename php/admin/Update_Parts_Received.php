@@ -124,7 +124,7 @@
                     FROM parts
                     WHERE repair_id = $this->repair_id
                             AND number NOT IN ('Sublet', 'Remanufactured')
-                            AND UPPER(type) NOT IN ('SUBLET')
+                            AND UPPER(type) NOT IN ('SUBLET', 'FIX ME')
                             AND (line > 0)
                     ORDER BY line;
             strSQL;
