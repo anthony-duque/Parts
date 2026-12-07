@@ -1,12 +1,4 @@
-<html ng-app="csvUploadApp">
-
-<head>
-    <title>Extracts Upload</title>
-    <script src='../../scripts/angularjs.min.js'></script>
-    <script src='../../scripts/admin/Upload_XML_Extracts.js'></script>
-</head>
-
-<body ng-controller='csvUploadController'>
+<div ng-controller='csvUploadController'>
     <form action="{{ Form_Post_URL(); }}" method='POST' enctype='multipart/form-data'>
         <input type='hidden' name='uploadDateTime' value='{{ currDateTime | date:"short" }}'>
         <table align='center'>
@@ -40,5 +32,4 @@
             </tbody>
         </table>
     </form>
-</body>
-</html>
+</div>

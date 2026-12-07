@@ -1,4 +1,3 @@
-var app = angular.module("csvUploadApp", []);
 
 var csvUploadCtrlr = function($scope, $filter, $window){
 
@@ -21,7 +20,7 @@ var csvUploadCtrlr = function($scope, $filter, $window){
     
     $scope.Form_Post_URL = function(){
 
-        return "../../php/admin/Upload_XML_Extracts.php?companyID=" + $scope.companyID;
+        return "./php/admin/Upload_XML_Extracts.php?companyID=" + $scope.companyID;
 
     }   // $scope.Form_Post_URL()
 
