@@ -43,8 +43,7 @@
         public $state;
         public $zipcode;
         public $email;
-        public $location_ID;
- //       public $location;
+        public $shop_id;
 
         function __construct($rec){
             $this->name         = $rec["name"];
@@ -55,7 +54,7 @@
             $this->state        = $rec["state"];
             $this->zipcode      = $rec["zipcode"];
             $this->email        = $rec["email"];
-            $this->location_ID  = $rec["location_id"];
+            $this->shop_id      = $rec["shop_id"];
 //            $this->location     = $rec["location"];
         }
     }
@@ -69,10 +68,10 @@
                 SELECT
                     v.name, v.oem, v.phone_number,
                     v.address, v.city, v.state, v.zipcode,
-                    v.email, v.location_id
-                FROM vendors v INNER JOIN locations li
-                    ON v.location_id = li.id
-                WHERE li.company_id = $company_id
+                    v.email, v.shop_id
+                FROM vendors v INNER JOIN shops s
+                    ON v.shop_id = s.id
+                WHERE s.company_id = $company_id
                 ORDER BY name
             strSQL;
 
@@ -93,8 +92,8 @@
             echo "Fetching Vendors failed." . $e->getMessage();
 
         } finally {
-//            var_dump($vendorList);
-            $conn = null;
+
+            $conn->close();        // close the database connection
             return $vendorList;
         }   // try-catch{}
 

@@ -26,7 +26,7 @@
         </td>
     </tr>
     </thead>
-    <tr ng-repeat='eachVendor in vendorList | filter : { location_ID : locationID } | filter: searchText | orderBy: sortFld' ng-class='ToggleColor($index, "white", "orange");'>
+    <tr ng-repeat='eachVendor in vendorList | filter : { shop_id : locationID } | filter: searchText | orderBy: sortFld' ng-class='ToggleColor($index, "white", "orange");'>
         <td>
             {{ eachVendor.name }}
         </td>
