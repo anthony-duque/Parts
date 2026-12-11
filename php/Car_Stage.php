@@ -14,7 +14,6 @@ switch($method){
       break;
 
    case "PUT":    // Could read from input and query string
-//      echo 'PUT';
       $putData = fopen("php://input", "r");
       $rawJson = "";
 
@@ -24,7 +23,6 @@ switch($method){
       fclose($putData);
 
       $jsonData = json_decode($rawJson);
-      //var_dump($jsonData);
 
       ProcessPUT($jsonData);
       break;
@@ -37,48 +35,6 @@ switch($method){
       break;
 
 } // switch()
-
-
-function Notify_Estimator($car)
-{
-    echo "<br/><br/>RO " . $car->ro_num . " notify " . $car->estimator;
-
-    $test_mode = false;
-
-    $subject    = $car->ro_num . " ($car->owner) Possible parts issues";
-
-    $body       = "";
-
-    $body = <<<emailMsg
-
-            $car->ro_num - $car->owner [ $car->vehicle ]
-
-            is already in Paint. But there may still be possible issues with parts.
-
-    emailMsg;
-
-    echo $body; // test
-
-//    $headers = 'MIME-Version: 1.0';
-//    $headers .= 'Content-type: text/html; charset=iso-8859-1';
-    $headers = "From: Automated Email<donotreply@cityautobody.net>\r\n";
-
-    if ($test_mode){
-//            $to = "8053778977@txt.att.net";
-//        $to = "8054282425@txt.att.net";
-//            $to = "somebody@example.com, somebodyelse@example.com"            $to         = "adduxe@hotmail.com";
-        $headers    .= "Cc: Sonny<adduxe@gmail.com>";
-//        echo "Email:" . $to;
-    } else {
-
-        $to = Get_Email_Address('ESTIMATOR', $car->locationID, $car->estimator);
-//        echo $to;
-//        $headers    .= "Cc: Jim<JimD@cityautobody.net>," . Get_Email_Address('PARTS', $car->locationID);
-//        echo $headers;
-    }
-
-    mail($to, $subject, $body, $headers);
-}
 
 
 function ProcessPUT($carObj)
@@ -104,12 +60,6 @@ function ProcessPUT($carObj)
     } finally {
 
         $conn = null;        // close the database connection
-//        if (($carObj->parts_percent < 100) &&
-//            ($carObj->stageID == FOR_PAINT))
-//        {
-//            echo $carObj->ro_num . " => Stage: " . $carObj->stageID . " =>  Parts:" . $carObj->parts_percent . " %";
-//            Notify_Estimator($carObj);
-//        }
     }
 
 }   // ProcessPUT()
