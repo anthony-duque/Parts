@@ -237,7 +237,7 @@ var stageCtrlr = function($scope, $http, $window, utility){
     function Notify_Estimator(car){
 
         var url = window.location;
-        var pStatLink = url.origin + "/Parts/Car_View.html?roNum=" + car.ro_num + "&locationID=" + car.locationID;
+        var pStatLink = url.origin + "/Parts/Car_View.html?repairID=" + car.repair_id;
         var partsStatus = "<a href='" + pStatLink + "' target='CarStatus'>" +
                     "HERE</a>";
 
@@ -253,16 +253,17 @@ var stageCtrlr = function($scope, $http, $window, utility){
                 "Click " + partsStatus + " to check on the vehicle's Parts List";
 
         var emailTo  = 'ESTIMATOR';
-        var emailCC  = 'PARTS_MGR';
+        var emailCC  = 'PARTS';
 
         const email = {
-            ro_num      :   car.ro_num,
-            loc_id      :   car.locationID,
+            repair_id   :   car.repair_id,
             to          :   emailTo,
             cc          :   emailCC,
             subject     :   emailSubj,
             body        :   emailBody
         };
+
+        console.log(email);
 
         $http.post('./php/Email.php', JSON.stringify(email))
             .then(function(response){
