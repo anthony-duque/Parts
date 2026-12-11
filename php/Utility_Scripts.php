@@ -69,107 +69,6 @@ function GetCellEmailAddress($userName){
 }
 
 
-function Get_Email_Address($recipient, $repairID){
-
-	$sqlQuery = '';
-	
-	if (strlen($recipient) < 1){ 	// $recipient is a display name, not a department code 
-		return '';
-	}
-
-		if (str_contains($recipient, " ")){
-
-			$sqlQuery = <<<strSQL
-
-					SELECT email
-					FROM employees e INNER JOIN shops s
-						ON e.company_id = s.company_id
-					INNER JOIN repairs r
-						ON r.shop_id = s.id
-					WHERE r.id = $repairID AND e.display_name = '$recipient';
-
-				strSQL;
-		}	// if (str_contains($recipient, " ")){}
-
-	 	else {		// $recipient is a department code, not a display name
-
-		$deptCode = strtoupper($recipient);
-
-		switch($deptCode){
-
-			case 'ESTIMATOR':
-			case 'TECHNICIAN':
-
-				$role = strtolower($deptCode);
-
-				$sqlQuery = <<<strSQL
-
-					SELECT e.email
-
-					FROM repairs r INNER JOIN employees e
-							ON e.display_name = r.$role
-						INNER JOIN shops s 
-							ON r.shop_id = s.id 
-							AND e.company_id = s.company_id
-
-					WHERE r.id = $repairID;
-
-				strSQL;
-
-				break;
-
-			case 'ADMIN':
-			case 'PARTS':
-			case 'DETAIL':
-
-				$sqlQuery = <<<strSQL
-
-					SELECT e.email 
-					FROM employees e INNER JOIN shops s
-							ON e.company_id = s.company_id
-						INNER JOIN repairs r
-							ON r.shop_id = s.id
-					WHERE r.id = $repairID AND e.dept_code = '$deptCode';
-
-				strSQL;
-				break;
-
-			default:
-
-				$sqlQuery = "<<<strSQL";
-
-				break;
-		}	// switch()
-	}
-
-	$emailAddress = "";
-
-	require('db_open.php');
-
-	try{
-
-        $s = $conn->query($sqlQuery);
-
-		while($r = mysqli_fetch_assoc($s)){
-			$emailAddress .= $r["email"] . ',';
-		}	// while()
-
-		$emailAddress = rtrim($emailAddress, ',');
-		echo "\r\n email address: " . $emailAddress;
-
-    } catch (Exception $e){
-
-        echo "Failed to fetch email address for " . $recipient . " = " . $e->getMessage();
-
-    } finally {
-
-        $conn = null;        // close the database connection
-		return $emailAddress;
-
-	}	// finally{}
-}	// Get_Email_Address()
-
-
 function Cleanup_Text($str){
 
 	$cleanText = '';
@@ -230,7 +129,7 @@ function Get_Upload_Time($shop_id){
 	}   // catch()
 
 	finally {
-		$conn = null;
+		$conn->close();
 		return $last_upload_date;
 	}   // class{}
 }	// Get_Upload_Time()
