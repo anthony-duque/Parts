@@ -6,17 +6,11 @@ var csvUploadCtrlr = function($scope, $window, $filter, $http) {
 
     $scope.currDateTime = $filter('date')(currDateTime, 'yyyy-MM-dd HH:mm:ss');
 
-    $scope.locationIDs = $window.sessionStorage.getItem('locationIDs');
     $scope.companyID = $window.sessionStorage.getItem('companyID');
 
     if ($scope.companyID > ''){
 
         console.log("Company ID: " + $scope.companyID);
-
-        if ($scope.locationIDs > ''){
-            console.log("Location IDs: " + $scope.loc_IDs);
-            $scope.loc_IDs = $scope.locationIDs.split(',');  // split comma-separated location IDs into array
-        }
         
     } else {
 
