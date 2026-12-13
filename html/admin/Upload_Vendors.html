@@ -1,14 +1,5 @@
-<html ng-app='UploadVendorsApp'>
-
-<head>
-    <title>Upload Vendor</title>
-    <script src='../../scripts/angularjs.js'></script>
-    <script src='../../scripts/admin/Upload_Vendors.js'></script>
-    <meta charset="utf-8">
-</head>
-
-<body ng-controller='UploadVendorsCtrlr'>
-    <form method='POST' action='../../php/admin/Upload_Vendors.php' enctype='multipart/form-data' accept-charset="utf-8">
+<div ng-controller='UploadVendorsCtrlr'>
+    <form method='POST' action='../php/admin/Upload_Vendors.php' enctype='multipart/form-data' accept-charset="utf-8">
         <table align='center' valign='middle'>
         <tr>
             <th colspan="2">Upload Vendors File</th>
@@ -28,5 +19,4 @@
         </tr>
         </table>
     </form>
-</body>
-</html>
+</div>
