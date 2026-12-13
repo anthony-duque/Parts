@@ -21,23 +21,28 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.6.1/angular-route.js"></script>
 
+    <!-- Main Screen Controllers -->
     <script src='./scripts/index.js'></script>
     <script src="./scripts/Route.js"></script>
 
+    <!-- Helper Functions -->
     <script src='./scripts/Filters.js'></script>
     <script src='./scripts/UtilityFunctions.js'></script>
 
-    <script src="scripts/Order_Materials.js"></script>
+    <!-- Order Materials Tab Controllers -->
+    <script src="./scripts/Order_Materials.js"></script>
 
-    <script src="scripts/Production.js"></script>
+    <!-- Production Tab Controllers -->
+    <script src="./scripts/Production.js"></script>
     <script src='./scripts/Estimator_View.js'></script>
     <script src='./scripts/Technician_View.js'></script>
     
-     <!-- Deliveries Tab Controllers -->
+    <!-- Deliveries Tab Controllers -->
     <script src='./scripts/Deliveries.js'></script>
     <script src='./scripts/DeliveriesByCar.js'></script>
     <script src='./scripts/DeliveriesByVendor.js'></script>
 
+    <!-- Stage Tab Controllers -->
     <script src="./scripts/Stage.js"></script>
     <script src='./scripts/Stage_Car.js'></script>
     <script src='./scripts/Priority_Car.js'></script>
@@ -47,11 +52,16 @@
     <script src="scripts/Follow_Up.js"></script>
     <script src="scripts/Vendors.js"></script>
 
+    <!-- Admin Menu Items Controllers -->
     <script src='./scripts/admin/Upload_XML_Extracts.js'></script>
+    <script src='./scripts/admin/Upload_Vendors.js'></script>
 
+    <!-- All Bootstrap-related files -->
     <link rel="stylesheet" href="./styles/bootstrap.min.css" />
-    <script src="scripts/bootstrap.bundle.min.js.js"></script>
+    <script src="./scripts/bootstrap.bundle.min.js.js"></script>
     <link rel="stylesheet" href="./styles/Parts.css">
+
+    <meta charset="utf-8">
 
   </head>
 
@@ -126,7 +136,7 @@
         &nbsp;
         
         <button onclick="location.href='#/vendors';" class="btn btn-dark">
-            Vendors
+            Vendors List
         </button>
 
     </nav>
