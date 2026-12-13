@@ -1,6 +1,20 @@
 var app = angular.module("carViewModule", []);
 
-var carViewCtrlr = function($scope, $http, utility){
+var carViewCtrlr = function($scope, $http, utility, $window, $location) {
+
+    var channel = new BroadcastChannel('company_sync');
+    channel.onmessage = function(event) {
+        if (event.data.action === 'REMOVE_COMPANY_ID') {
+            $window.sessionStorage.removeItem('companyID');
+            // Update your UI or redirect if needed
+        }
+    };
+    
+    $scope.companyID = $window.sessionStorage.getItem('companyID');
+
+    if ($scope.companyID === null || $scope.companyID === undefined){
+        $window.location.href = './Login.html';    
+    }   // Kick user out to login page if companyID is not found in session storage
 
     $scope.showSublet = false;
         // get the value of ro num from the queryString
@@ -26,7 +40,7 @@ var carViewCtrlr = function($scope, $http, utility){
 
 
     $scope.GoBackToMainPage = function(){
-        self.close();
+        $window.close();
 //        opener.location.reload();
     }
 

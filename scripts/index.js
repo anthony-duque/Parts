@@ -75,6 +75,10 @@ var mainController = function($scope, $http, $window, utility){
     $scope.Logout = function(){
 
         $window.sessionStorage.removeItem('companyID');
+
+        var channel = new BroadcastChannel('company_sync');
+        channel.postMessage({ action: 'REMOVE_COMPANY_ID' });
+
         $window.location.href = './html/Login.html';
 
     }   // Logout()
