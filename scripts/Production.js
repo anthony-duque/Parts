@@ -81,7 +81,7 @@ var prodController = function($scope, $http, utility){
     }   // SortCars()
 
 
-    $scope.SortCars($scope.sortCars);   //initialize the screen
+//    $scope.SortCars($scope.sortCars);   //initialize the screen
 
 }   // prodController()
 

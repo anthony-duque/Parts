@@ -5,7 +5,7 @@
     $companyID = $_GET["companyID"];
     $repairs = ProcessGET($companyID);
 
-    echo json_encode($repairs);
+    echo json_encode($repairs, JSON_NUMERIC_CHECK); // convert numeric strings to numbers in the JSON output
 
     class Car{
 
