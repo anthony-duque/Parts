@@ -38,7 +38,9 @@ switch($method){
    case "GET":  // get cars that are in production for a given location and stage
         $shop_id = $_GET["shopID"];
         $stage_count = intval($_GET["stage_count"]);
-        Process_GET($shop_id, $stage_count);
+        $stageCars = Process_GET($shop_id, $stage_count);
+        echo json_encode($stageCars, JSON_NUMERIC_CHECK);
+
       break;
 
    default:
@@ -105,8 +107,7 @@ function Process_GET($shop_id, $stage_count){
     
     }   // prodStage{}
 
-
-    echo json_encode(new ProdStage($shop_id, $stage_count));
+    return new ProdStage($shop_id, $stage_count);
 
 }   //  Process_GET()
 

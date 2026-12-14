@@ -8,6 +8,8 @@ var stageCtrlr = function($scope, $http, $window, utility){
 
     $scope.filterOn         = false;
     $scope.BackgroundMode   = 'Parts Status';
+    $scope.sortCars         = '+parts_percent';
+    $scope.buttonClass      = 'btn btn-success';
 
     $scope.priorityCars = [];
 
@@ -531,6 +533,18 @@ var stageCtrlr = function($scope, $http, $window, utility){
         $window.open('./html/' + carViewPage, "CarStatus");
     }
 
+    $scope.SortCars = function (sortField){
+
+        $scope.sortCars = utility.SortField(sortField, $scope.sortCars);
+
+        var plusMinus = $scope.sortCars.substring(0,1);
+
+        if (plusMinus == '-'){
+            $scope.buttonClass = "btn btn-danger";
+        } else {
+            $scope.buttonClass = "btn btn-success";
+        }
+    }   // SortCars()
 
 }   // stageCtrlr()
 

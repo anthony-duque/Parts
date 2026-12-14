@@ -9,6 +9,8 @@
             <input type='button' value='Unassigned Cars' ng-click='UnassignedCarsFilter();' ng-class='UC_Class' class="btn btn-warning"/>
         </td>
         <td align='right'>
+            <input type="button" value="Sort by Parts Received" ng-click="SortCars('parts_percent');" ng-class="buttonClass"/>
+            &nbsp;&nbsp;
             <input type='button' value='Switch Colors' ng-click='ChooseBGMode(BackgroundMode);' class="btn btn-danger">
             &nbsp;by:&nbsp;{{ BackgroundMode }}
         </td>
@@ -85,9 +87,10 @@
                     <table width='100%'>
                     <tr ng-init='lastCarIndex = production_stage[stage.sequence].cars.length - 1'
                         ng-repeat='eachCar in production_stage[stage.sequence].cars
-                                    | filter: { technician: tech}
-                                    | filter: { estimator: estim }
-                                    | filter : searchText
+                                    | filter    : { technician: tech}
+                                    | filter    : { estimator: estim }
+                                    | filter    : searchText
+                                    | orderBy   : sortCars
                                     | FilterUnassignedCars : filterOn'>
                         <td ng-class='eachCar.borderColor' ng-click='ChangeBorder(eachCar);' class="thinBorders" role="button" class="p-2 border">
                             <div ng-include='"./html/Stage_Car.html"'
