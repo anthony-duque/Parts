@@ -23,13 +23,11 @@
     {
         $index = 0;
 
-        $headings = array_map('strtoupper', $headingRow);   // convert all the elements to uppercase
+        $display_name   = Get_Value('DISPLAY NAME', $csvRow, $headingRow);
 
-        $display_name   = Get_Value('DISPLAY NAME', $csvRow, $headings);
+        $email          = Get_Value('EMAIL', $csvRow, $headingRow);
 
-        $email          = Get_Value('EMAIL', $csvRow, $headings);
-
-        $active         = Get_Value('ACTIVE', $csvRow, $headings);
+        $active         = Get_Value('ACTIVE', $csvRow, $headingRow);
 
         if (strtoupper($active) == 'ACTIVE'){
 
@@ -71,9 +69,9 @@
 
         while (($data = fgetcsv($handle, 500, ",")) !== FALSE){
 
-            if ($row == 0){
+            if ($row == 0){     // first row is the column names
 
-                $column_names = $data;
+                $column_names = array_map('strtoupper', $data);   // convert all the elements to uppercase
 
             } else {
 
