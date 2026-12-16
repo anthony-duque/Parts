@@ -134,25 +134,23 @@
                             strSQL;       
             }
             
-            $strValues = rtrim($strValues, ',') . " AS new_repair ";  // Remove the trailing comma
-
+            $strValues = rtrim($strValues, ',');  // Remove the trailing comma
             $upsert_sql = $insert_sql . $strValues . " ON DUPLICATE KEY UPDATE " .
-                            "shop_id = new_repair.shop_id, " .
-                            "ro_num = new_repair.ro_num, " .
-                            "owner = new_repair.owner, " .
-                            "vehicle = new_repair.vehicle, " .
-                            "vehicle_color = new_repair.vehicle_color, " .
-                            "license_plate = new_repair.license_plate, " .
-                            "parts_received = new_repair.parts_received, " .
-                            "vehicle_in = new_repair.vehicle_in, " .
-                            "current_phase = new_repair.current_phase, " .
-                            "scheduled_out = new_repair.scheduled_out, " .
-                            "technician = new_repair.technician, " .
-                            "estimator = new_repair.estimator, " .
-                            "insurance = new_repair.insurance;";
+                            "shop_id = VALUES(shop_id), " .
+                            "ro_num = VALUES(ro_num), " .
+                            "owner = VALUES(owner), " .
+                            "vehicle = VALUES(vehicle), " .
+                            "vehicle_color = VALUES(vehicle_color), " .
+                            "license_plate = VALUES(license_plate), " .
+                            "parts_received = VALUES(parts_received), " .
+                            "vehicle_in = VALUES(vehicle_in), " .
+                            "current_phase = VALUES(current_phase), " .
+                            "scheduled_out = VALUES(scheduled_out), " .
+                            "technician = VALUES(technician), " .
+                            "estimator = VALUES(estimator), " .
+                            "insurance = VALUES(insurance);";
 
-    //        echo "<br/>$upsert_sql<br/>";
-
+//            echo "<br/>$upsert_sql<br/>";
             if ($db_conn->query($upsert_sql) === TRUE) {
 
                 echo "<br/>Repair records inserted/updated successfully.<br/>";
