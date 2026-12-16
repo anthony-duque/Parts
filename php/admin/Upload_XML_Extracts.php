@@ -139,7 +139,7 @@ $stmt->bind_param("is", $companyID, $_POST['uploadDateTime']);
 
 if ($stmt->execute() === TRUE) {
     echo "<br/>Stored Procedure sp_Update_XML_Upload executed successfully.";
-//    Create_Labels_File();
+    Create_Labels_File($companyID);
 } else {
     echo "Error: " . $tsql . "<br>" . $conn->error;
 }
@@ -154,4 +154,4 @@ $conn->close();
 ?>
 
 <br/><br/>
-<input type='button' value="Back to Admin Menu" onclick='window.location.href="../../html/admin/Admin.html";'>
+<input type='button' value="Back to Main Screen" onclick='window.location.href="./admin/Admin.html";'>
