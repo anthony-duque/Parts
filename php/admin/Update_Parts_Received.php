@@ -210,29 +210,35 @@ function Update_Parts_Received($company_id, $db_conn){
 
         foreach($shop->repairs as $repair){
 
-            $rows_str .= " ROW($repair->repair_id, $repair->parts_unordered, $repair->parts_ordered," .
-                            " $repair->parts_received, $repair->parts_returned, $repair->parts_percent_received),";
+            $rows_str .= "SELECT $repair->repair_id AS id," .
+                        " $repair->parts_unordered AS parts_unordered," . 
+                        " $repair->parts_ordered AS parts_ordered," .
+                        " $repair->parts_received AS parts_received," .
+                        " $repair->parts_returned AS parts_returned," . 
+                        " $repair->parts_percent_received AS parts_percent_received " .
+                        " UNION ALL ";
 
         }   // foreach($shop->repairs as $repair)
     }   // foreach($shops as $shop)
 
-    $rows_str = rtrim($rows_str, ',');
+    $rows_str = rtrim($rows_str, 'UNION ALL ');  // Remove the trailing UNION ALL
 
     $sql = <<<strSQL
             UPDATE repairs AS r
             JOIN (
-             VALUES 
                 $rows_str
-            ) AS n(id, parts_unordered, parts_ordered, parts_received, parts_returned, parts_percent_received) 
+            ) AS n
                 ON r.id = n.id
             SET
-                r.parts_unordered = n.parts_unordered, 
-                r.parts_ordered   = n.parts_ordered, 
-                r.parts_received  = n.parts_received,
-                r.parts_returned  = n.parts_returned, 
+                r.parts_unordered       = n.parts_unordered, 
+                r.parts_ordered         = n.parts_ordered, 
+                r.parts_received        = n.parts_received,
+                r.parts_returned        = n.parts_returned, 
                 r.parts_percent_received = n.parts_percent_received;
     strSQL;
 
+ //   echo "<br/>$sql<br/>";
+ 
     if ($db_conn->query($sql) === TRUE) {
 
         echo "<br/>" . $db_conn->affected_rows . " repair records parts stats updated successfully.<br/>";
