@@ -31,14 +31,13 @@ error_reporting(E_ALL);
             Upload_Vendors_Extract($extractFile);
             echo "<br/> Vendors upload successful!";
         }else {
-            echo "<br/> Vendors upload successful!";
-
+            echo "<br/> Vendors upload failed!";
         }
 
     } catch(Exception $e) {
-        echo "There was an error uploading the vendors file." . $e->getMessage();
-//        echo "There was an error uploading the " . basename($_FILES["VendorFile"]["name"]);
-//        header("Location: ../Upload_Vendors.html");
+//        echo "There was an error uploading the vendors file." . $e->getMessage();
+        echo "There was an error uploading the " . basename($_FILES["VendorFile"]["name"]);
+        header("Location: ./admin");
     }
 
 function Upload_Vendors_Extract($csv_file){
