@@ -1,6 +1,6 @@
 var app = angular.module("PartsApp", ['ngRoute']);
 
-var mainController = function($scope, $http, $window, utility){
+var mainController = function($scope, $http, $window, $location, utility){
 
     $scope.todaysDate = new Date().toLocaleDateString();
     $scope.locationID = '';
@@ -42,9 +42,9 @@ var mainController = function($scope, $http, $window, utility){
                 $scope.locationID = $scope.locations[0].id;  // use first shop as default (if there are multiple)
             
             } else {
-
+                
                 alert("No shops are associated with this account. Please upload CSV extracts.");
-                $window.location.href = './html/admin/Upload_XML_Extracts.html';
+                $location.url('/upload-xml');
 
             }   // if($scope.locationIDs > '') ... else ...
 
