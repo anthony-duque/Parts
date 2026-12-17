@@ -1,4 +1,4 @@
-var stageCtrlr = function($scope, $http, $window, utility){
+var stageCtrlr = function($scope, $http, $window, $location, utility){
     
     $scope.locID = $scope.$parent.locationID;  // needed because routing destroys the parent scope's variables
                                                     // so we need to save the location ID in this controller's scope 
@@ -71,7 +71,12 @@ var stageCtrlr = function($scope, $http, $window, utility){
                                 console.log("Stages for Shop ID " + shop_ID + " fetched successfully!");
                                 console.log(response.data);
                                 $scope.stages = response.data;
-                                GetCars($scope.stages.length, shop_ID);
+                                if ($scope.stages.length > 0){
+                                    GetCars($scope.stages.length, shop_ID);
+                                } else {
+                                    alert("No stages are associated with this shop. Please define the stages for your shop.");
+                                    $location.url('/define-stages');
+                                }
                             }
                         }
                   )         // then()
