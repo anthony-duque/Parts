@@ -1,4 +1,3 @@
-var app = angular.module("DefineShopStagesApp", []);
 
 var defineShopStagesCtrlr = function($scope, $http, $window) {
 
@@ -21,7 +20,7 @@ var defineShopStagesCtrlr = function($scope, $http, $window) {
     {
         $scope.stageHeadings = [];
         $scope.shopStages = [];
-        $http.get('../../php/Shop_Stage_Headings.php?shopID=' + shop.id)
+        $http.get('./php/Shop_Stage_Headings.php?shopID=' + shop.id)
             .then(ShopStagesSuccess)
             .catch(ShopStagesFailure);
 
@@ -49,7 +48,7 @@ var defineShopStagesCtrlr = function($scope, $http, $window) {
 
     function Get_Stage_Headings()
     {
-        $http.get('../../php/Stage_Headings.php')
+        $http.get('./php/Stage_Headings.php')
             .then(StageHeadingSuccess)
             .catch(StageHeadingFailure);
 
@@ -85,7 +84,7 @@ var defineShopStagesCtrlr = function($scope, $http, $window) {
 
     function Get_Shop_List(company_id)
     {
-        $http.get('../../php/Shops.php?companyID=' + company_id)
+        $http.get('./php/Shops.php?companyID=' + company_id)
             .then(ShopListSuccess)
             .catch(ShopListFailure);
 
@@ -175,7 +174,7 @@ var defineShopStagesCtrlr = function($scope, $http, $window) {
 
     $scope.Update_Stages = function()
     {
-        $http.post('../../php/Shop_Stage_Headings.php?shopID=' + $scope.selectedShop.id, JSON.stringify($scope.shopStages))
+        $http.post('./php/Shop_Stage_Headings.php?shopID=' + $scope.selectedShop.id, JSON.stringify($scope.shopStages))
             .then(function(response) {
                 alert("Stages for " + $scope.selectedShop.name + " updated successfully!");
                 $scope.selectedShop = null;

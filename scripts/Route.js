@@ -21,7 +21,7 @@ function($routeProvider, $locationProvider) {
             title       : 'Upload Vendors'
         })
 
-        .when('/stages', {
+        .when('/define-stages', {
             templateUrl : './html/admin/Define_Shop_Stages.html',
             title       : 'Define Shop Stages'
         })
