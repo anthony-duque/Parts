@@ -2,6 +2,7 @@ var app = angular.module("carViewModule", []);
 
 var carViewCtrlr = function($scope, $http, utility, $window, $location) {
 
+    /*
     var channel = new BroadcastChannel('company_sync');
     channel.onmessage = function(event) {
         if (event.data.action === 'REMOVE_COMPANY_ID') {
@@ -15,14 +16,11 @@ var carViewCtrlr = function($scope, $http, utility, $window, $location) {
     if ($scope.companyID === null || $scope.companyID === undefined){
         $window.location.href = './Login.html';    
     }   // Kick user out to login page if companyID is not found in session storage
+*/
 
     $scope.showSublet = false;
         // get the value of ro num from the queryString
     var params = getQueryParams(window.location.href);
-
-//    $scope.roNum = params.roNum;
-//    $scope.locationID = params.locationID;
-//    GetAllPartsForRO($scope.roNum, $scope.locationID);
 
     repairID = params.repairID;
 

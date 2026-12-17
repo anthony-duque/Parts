@@ -178,6 +178,8 @@ require('Utility_Scripts.php');
 
         require('db_open.php');
 
+        $car = null;
+
         $sql = <<<strSQL
                     SELECT 
                         r.id, r.ro_num, r.owner, r.vehicle, r.estimator, r.technician,
@@ -212,7 +214,7 @@ require('Utility_Scripts.php');
 
         } finally {
 
-            $conn = null;
+            $conn->close();
             return $car;
 
         }   // try-catch{}
