@@ -244,7 +244,7 @@ var stageCtrlr = function($scope, $http, $window, $location, utility){
     function Notify_Estimator(car){
 
         var url = window.location;
-        var pStatLink = url.origin + "/Parts/Car_View.html?repairID=" + car.repair_id;
+        var pStatLink = url.origin + "/html/Car_View.html?repairID=" + car.repair_id;
         var partsStatus = "<a href='" + pStatLink + "' target='CarStatus'>" +
                     "HERE</a>";
 
@@ -263,6 +263,7 @@ var stageCtrlr = function($scope, $http, $window, $location, utility){
         var emailCC  = 'PARTS';
 
         const email = {
+            shop_id     :   car.shop_id,
             repair_id   :   car.repair_id,
             to          :   emailTo,
             cc          :   emailCC,
