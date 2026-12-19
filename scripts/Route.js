@@ -21,6 +21,11 @@ function($routeProvider, $locationProvider) {
             title       : 'Upload Vendors'
         })
 
+        .when('/upload-employees', {
+            templateUrl : './html/admin/Upload_Employees.html',
+            title       : 'Upload Employees'
+        })
+
         .when('/define-stages', {
             templateUrl : './html/admin/Define_Shop_Stages.html',
             title       : 'Define Shop Stages'
@@ -64,6 +69,11 @@ function($routeProvider, $locationProvider) {
         .when('/vendors', {
             templateUrl : './html/Vendors.html',
             title       : 'Vendors List'
+        })
+
+        .when('/phpinfo', {
+            templateUrl : './php/phpInfo.php',
+            title       : 'PHP Info'
         })
 
         .otherwise({ redirectTo: '/stage' });
