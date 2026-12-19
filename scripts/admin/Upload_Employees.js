@@ -1,5 +1,3 @@
-var app = angular.module("UploadEmployeesApp", []);
-
 var uploadEmployeesCtrlr = function($scope, $http, $window){
 
     var company_ID = $window.sessionStorage.getItem('companyID');
@@ -17,7 +15,7 @@ var uploadEmployeesCtrlr = function($scope, $http, $window){
     
     $scope.Form_Post_URL = function(){
 
-        return "../../php/Employees.php?companyID=" + $scope.companyID;
+        return "./php/Employees.php?companyID=" + $scope.companyID;
 
     }   // $scope.Form_Post_URL()
 
