@@ -44,6 +44,7 @@
         public $type;
         public $reorder_qty;
         public $ordered_qty;    // not pulled from DB. Value is set in UI.
+        public $received = false;
 
         function __construct($rec){
             $this->part_number  = $rec["part_number"];
