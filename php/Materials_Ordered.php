@@ -4,6 +4,8 @@
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
 
+    require 'Utility_Scripts.php';
+
     $method = $_SERVER['REQUEST_METHOD'];
 
     switch($method){
@@ -66,6 +68,7 @@
             if ($eachMaterial->received == 1){
                 $received = "Yes";
             }
+
             $eachLine = <<<strLine
                             <tr style='background-color:$bkgrndColor;'>
                                 <td align='center'>$eachMaterial->ordered_qty</td>
@@ -76,27 +79,37 @@
                                 <td align='center'>$received</td>
                             </tr>
                         strLine;
+
             $orders .= $eachLine;
+
         }   // foreach()
 
         $orders .= "</table></html>";
 
-        // echo $orders;
-        if ($order->locationID == 1){
-            $to = "Parts Department<parts@cityautobody.net>, CarStar<carstarsimivalley@gmail.com>";
-        } else {
-            $to = "Parts Department<SonnyParts@carstarusa.com>";
-        }
+        $to = Get_Email_Address_By_Shop_ID('PARTS', $order->locationID);
 
-        $subject    = "Materials Order from " . $order->technician;
+        require('db_open.php');
+        
+        $cc = Get_Default_Email_Address(0, $order->locationID, $conn);
+        
+        $conn->close();
+
+        $subject    = "Materials Order for " . $order->technician;
 
         $headers = "MIME-Version: 1.0\n";
         $headers .= "Content-type: text/html; charset=iso-8859-1\n";
-        $headers .= "From: Automated Email <parts@cityautobody.net>\n";
-        $headers .= "Cc: Jim <jimd@cityautobody.net>, Chad<chadwhite@cityautobody.net>";
+        $headers .= "From: Automated Email <donotreply@thepartsapp.info>\n";
+        $headers .= "Cc: $cc \n";
 
         try {
             mail($to, $subject, $orders, $headers);
+/*
+            echo "\r\n to: " . $to;
+            echo "\r\n cc: " . $cc;
+            echo "\r\n headers: " . $headers;
+            echo "\r\n subject: " . $subject;
+            echo "\r\n body: " . $orders;
+*/
             echo "Email sent successfully!";
         } catch (Exception $e) {
             echo "Email send failed! ($e->getMessage())";
