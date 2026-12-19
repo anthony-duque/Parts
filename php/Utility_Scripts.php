@@ -163,10 +163,12 @@ function Get_Email_Address_By_Repair_ID($recipient, $repairID){
 
 				SELECT e.email
 				FROM employees e INNER JOIN shops s
-					ON e.company_id = s.company_id
-				INNER JOIN repairs r
-					ON r.shop_id = s.id
-				WHERE r.id = $repairID AND e.display_name = '$recipient';
+						ON e.company_id = s.company_id
+					INNER JOIN repairs r
+						ON r.shop_id = s.id
+				WHERE r.id = $repairID 
+					AND e.display_name = '$recipient'
+					AND e.active = 1;
 
 			strSQL;
 
@@ -189,7 +191,8 @@ function Get_Email_Address_By_Repair_ID($recipient, $repairID){
 						INNER JOIN shops s 
 							ON r.shop_id = s.id 
 							AND e.company_id = s.company_id
-					WHERE r.id = $repairID;
+					WHERE r.id = $repairID
+							AND e.active = 1;
 
 				strSQL;
 
@@ -206,7 +209,9 @@ function Get_Email_Address_By_Repair_ID($recipient, $repairID){
 							ON e.company_id = s.company_id
 						INNER JOIN repairs r
 							ON r.shop_id = s.id
-					WHERE r.id = $repairID AND e.dept_code = '$deptCode';
+					WHERE r.id = $repairID 
+							AND e.dept_code = '$deptCode' 
+							AND e.active = 1;
 
 				strSQL;
 				break;
@@ -269,7 +274,9 @@ function Get_Email_Address_By_Shop_ID($recipient, $shopID){
 				SELECT e.email
 				FROM employees e INNER JOIN shops s
 					ON e.company_id = s.company_id
-				WHERE s.id = $shopID AND e.display_name = '$recipient';
+				WHERE s.id = $shopID 
+					AND e.display_name = '$recipient'
+					AND e.active = 1;
 
 			strSQL;
 
@@ -282,7 +289,9 @@ function Get_Email_Address_By_Shop_ID($recipient, $shopID){
 			SELECT e.email
 			FROM employees e INNER JOIN shops s
 					ON e.company_id = s.company_id
-			WHERE s.id = $shopID AND e.dept_code = '$deptCode';
+			WHERE s.id = $shopID 
+				AND e.dept_code = '$deptCode'
+				AND e.active = 1;
 
 		strSQL;
 
@@ -358,7 +367,8 @@ function Get_Default_Email_Address($repairID = 0, $shopID = 0, $dbConn = null){
 
 	} else {
 
-		return '';
+		return $defaultEmail; 	// return an empty email address 
+								// if neither repairID nor shopID is provided
 	}
 
     try{
@@ -370,10 +380,13 @@ function Get_Default_Email_Address($repairID = 0, $shopID = 0, $dbConn = null){
     } catch (Exception $e){
 
         echo "Fetching default email address failed." . $e->getMessage();
-    }   // catch()
 
-    return $defaultEmail;
-    
+	} finally {
+
+	    return $defaultEmail;
+	
+	}   // try-catch{}
+
 }   // Get_Default_Email_Address()
 
 ?>
