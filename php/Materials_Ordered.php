@@ -96,20 +96,13 @@
 
         $subject    = "Materials Order for " . $order->technician;
 
-        $headers = "MIME-Version: 1.0\n";
-        $headers .= "Content-type: text/html; charset=iso-8859-1\n";
-        $headers .= "From: Automated Email <donotreply@thepartsapp.info>\n";
-        $headers .= "Cc: $cc \n";
+        $headers = "MIME-Version: 1.0\r\n";
+        $headers .= "Content-type: text/html; charset=iso-8859-1\r\n";
+        $headers .= "From: Automated Email <donotreply@thepartsapp.info>\r\n";
+        $headers .= "Cc: Shop Email <$cc>\n";
 
         try {
             mail($to, $subject, $orders, $headers);
-/*
-            echo "\r\n to: " . $to;
-            echo "\r\n cc: " . $cc;
-            echo "\r\n headers: " . $headers;
-            echo "\r\n subject: " . $subject;
-            echo "\r\n body: " . $orders;
-*/
             echo "Email sent successfully!";
         } catch (Exception $e) {
             echo "Email send failed! ($e->getMessage())";
